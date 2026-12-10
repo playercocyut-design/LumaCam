@@ -14,7 +14,34 @@ object CameraInfo {
         sb.append("${Build.MANUFACTURER} ${Build.MODEL}\n")
         sb.append("Android ${Build.VERSION.RELEASE}\n")
 
-        for (id in manager.cameraIdList) {
+        val listed = manager.cameraIdList.toList()
+        sb.append("ID resmi: ${listed.joinToString()}\n")
+
+        for (id in listed) {
+            describe(manager, id, sb)
+        }
+
+        sb.append("\n--- ID tersembunyi ---\n")
+        var found = 0
+        for (n in 0..120) {
+            val id = n.toString()
+            if (id in listed) continue
+            try {
+                manager.getCameraCharacteristics(id)
+            } catch (e: Throwable) {
+                continue
+            }
+            found++
+            sb.append("(tersembunyi)")
+            describe(manager, id, sb)
+        }
+        if (found == 0) sb.append("Tidak ada\n")
+
+        return sb.toString()
+    }
+
+    private fun describe(manager: CameraManager, id: String, sb: StringBuilder) {
+        try {
             val c = manager.getCameraCharacteristics(id)
 
             val facing = when (c.get(CameraCharacteristics.LENS_FACING)) {
@@ -53,7 +80,8 @@ object CameraInfo {
             if (physical.isNotEmpty()) {
                 sb.append("  Lensa fisik: ${physical.joinToString()}\n")
             }
+        } catch (e: Throwable) {
+            sb.append("\nKamera $id: gagal dibaca\n")
         }
-        return sb.toString()
     }
 }
