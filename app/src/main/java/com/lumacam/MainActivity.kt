@@ -1,7 +1,10 @@
 package com.lumacam
 
 import android.Manifest
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.ContentValues
+import android.content.Context
 import android.content.pm.PackageManager
 import android.hardware.camera2.CameraCharacteristics
 import android.os.Bundle
@@ -9,6 +12,7 @@ import android.provider.MediaStore
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.camera.camera2.interop.Camera2CameraInfo
 import androidx.camera.camera2.interop.ExperimentalCamera2Interop
@@ -52,6 +56,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         binding.btnShutter.setOnClickListener { takePhoto() }
+        binding.btnInfo.setOnClickListener { showInfo() }
 
         val granted = ContextCompat.checkSelfPermission(
             this, Manifest.permission.CAMERA
@@ -59,6 +64,24 @@ class MainActivity : AppCompatActivity() {
 
         if (granted) startCamera()
         else permissionLauncher.launch(Manifest.permission.CAMERA)
+    }
+
+    private fun showInfo() {
+        val text = try {
+            CameraInfo.report(this)
+        } catch (e: Exception) {
+            "Gagal membaca info kamera: ${e.message}"
+        }
+        AlertDialog.Builder(this)
+            .setTitle("Info kamera")
+            .setMessage(text)
+            .setPositiveButton("Tutup", null)
+            .setNeutralButton("Salin") { _, _ ->
+                val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                cm.setPrimaryClip(ClipData.newPlainText("LumaCam info", text))
+                Toast.makeText(this, "Tersalin", Toast.LENGTH_SHORT).show()
+            }
+            .show()
     }
 
     private fun startCamera() {
