@@ -10,6 +10,29 @@
         android:layout_height="match_parent" />
 
     <TextView
+        android:id="@+id/btnFlash"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_marginTop="48dp"
+        android:layout_marginStart="16dp"
+        android:padding="10dp"
+        android:text="FLASH OFF"
+        android:textColor="#FFFFFF"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/btnLive"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="48dp"
+        android:padding="10dp"
+        android:text="LIVE ON"
+        android:textColor="#FFD60A"
+        android:textSize="13sp" />
+
+    <TextView
         android:id="@+id/btnInfo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -20,6 +43,17 @@
         android:text="INFO"
         android:textColor="#FFFFFF"
         android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/liveIndicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="100dp"
+        android:text="● LIVE"
+        android:textColor="#FFD60A"
+        android:textSize="14sp"
+        android:visibility="gone" />
 
     <LinearLayout
         android:id="@+id/lensContainer"
